@@ -34,7 +34,7 @@ jobs:
           echo "has_changes=true" >> $GITHUB_ENV
         fi
     - name: Build again
-      run: bash ./build.sh
+      run: bash ./build.sh --target=build
     - name: Create Pull Request
       if: ${{ env.has_changes == 'true' }}
       uses: peter-evans/create-pull-request@v7
