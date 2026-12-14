@@ -1,6 +1,7 @@
 name: Markdown Link Check
 
 on:
+  workflow_dispatch: 
   push:
     branches:
       - "main"
@@ -20,7 +21,7 @@ jobs:
       contents: read
       pull-requests: read
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Check markdown links
         uses: gaurav-nelson/github-action-markdown-link-check@v1
         with:

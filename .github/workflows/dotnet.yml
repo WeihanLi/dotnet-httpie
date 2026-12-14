@@ -15,39 +15,48 @@ jobs:
   mac-build:
     runs-on: macos-latest
     steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
     - name: Setup .NET SDK
-      uses: actions/setup-dotnet@v5
+      uses: WeihanLi/dotnet-install@v0.3.0
       with:
-        dotnet-version: 10.0.x
+        version: 10.0.x
     - name: dotnet info
       run: dotnet --info
     - name: build
-      run: bash build.sh --target=build
+      run: bash build.sh
   
   linux-build:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
     - name: Setup .NET SDK
-      uses: actions/setup-dotnet@v5
+      uses: WeihanLi/dotnet-install@v0.3.0
       with:
-        dotnet-version: 10.0.x
+        version: 10.0.x
     - name: dotnet info
       run: dotnet --info
     - name: build
-      run: bash build.sh --target=build
+      run: bash build.sh
       
   windows-build:
     runs-on: windows-latest
+    permissions:
+      id-token: write  # enable GitHub OIDC token issuance for this job
     steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
     - name: Setup .NET SDK
-      uses: actions/setup-dotnet@v5
+      uses: WeihanLi/dotnet-install@v0.3.0
       with:
-        dotnet-version: 10.0.x
+        version: 10.0.x
     - name: dotnet info
       run: dotnet --info
+    - name: NuGet login
+      uses: NuGet/login@v1
+      id: login
+      with:
+        user: 'weihanli'
     - name: build
       shell: pwsh
       run: .\build.ps1
+      env:
+          NuGet__ApiKey: ${{steps.login.outputs.NUGET_API_KEY}}

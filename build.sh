@@ -1,3 +1,2 @@
 #!/bin/sh
-
-dnx -y dotnet-execute ./build/build.cs --args "$@"
+dnx -y --prerelease dotnet-execute ./build/build.cs --args "$@"
